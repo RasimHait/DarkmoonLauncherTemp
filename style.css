@@ -492,7 +492,7 @@ button:disabled {
     padding: 0px 7px;
     padding-left: 10px;
     border: none;
-    border-radius: 4px 4px 0 0;
+    border-radius: 4px;
     background: #161616;
     font: 13px 'Manrope', sans-serif;
     letter-spacing: 1px;
@@ -501,7 +501,7 @@ button:disabled {
 
 .account-toggle > #account-name {
     flex: 1;
-    text-align: center;
+    text-align: left;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -532,7 +532,7 @@ button:disabled {
     max-height: 0;
     overflow: hidden;
     visibility: hidden;
-    border-radius: 10px;
+    border-radius: 4px;
     background: #161616;
     transition: max-height 0.3s ease-out;
 }
@@ -650,11 +650,11 @@ button:disabled {
 
 .play {
     position: absolute;
-    top: 45px;
+    top: 52px;
     left: 15px;
     right: 15px;
-    height: 75px;
-    border-radius: 0 0 4px 4px;
+    height: 67px;
+    border-radius: 4px;
     font-size: 28px;
     overflow: hidden;
     isolation: isolate;
