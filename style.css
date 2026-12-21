@@ -395,18 +395,48 @@ button:disabled { cursor: default; }
     transition: max-height 0.3s ease-out;
 }
 
-.account.open .account-menu { max-height: 200px; visibility: visible; }
+.account.open .account-menu { max-height: 240px; overflow-y: auto; visibility: visible; }
 
-.account-menu > button {
-    width: 100%;
-    height: 40px;
+.account-row { display: flex; height: 40px; background: #1f1f1f; }
+.account-row:hover { background: #353535; }
+.account-row.current { box-shadow: inset 3px 0 0 var(--main); }
+
+.account-row > button, .account-add {
     border: none;
-    background: #1f1f1f;
+    background: none;
     font: 14px 'Manrope Light', sans-serif;
     letter-spacing: 1px;
 }
 
-.account-menu > button:hover { background: #353535; }
+.account-row > button:first-child { flex: 1; min-width: 0; padding: 0 0 0 28px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-row.current > button:first-child { cursor: default; color: var(--main-hover); }
+
+.account-row > .remove {
+    width: 28px;
+    background: url(img/close_button.png) center / 10px no-repeat;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+}
+
+.account-row > .remove:hover { opacity: 1; }
+
+.account-add { width: 100%; height: 40px; background: #1a1a1a; color: #b8b8b8; }
+.account-add:hover { background: #353535; color: #fff; }
+
+.login-cancel {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: url(img/close_button.png) center / 14px no-repeat;
+    opacity: 0.6;
+    display: none;
+}
+
+.login-cancel.show { display: block; }
+.login-cancel:hover { opacity: 1; }
 
 .play {
     position: absolute;

@@ -53,6 +53,8 @@ function render(next) {
     $('account-name').textContent = state.account ?? 'Войдите в аккаунт';
     $('login').classList.toggle('show', state.phase === 'login' || state.phase === 'auth');
     $('login-button').disabled = state.phase !== 'login';
+    $('login-cancel').classList.toggle('show', state.phase === 'login' && !!state.account);
+    renderAccounts();
 
     $('region-change').textContent = regionNames[state.region] ?? 'Не выбран';
     $('sync-trp3').checked = !!state.syncTrp3;
@@ -99,6 +101,31 @@ function setServer(id, value) {
     const el = $(id);
     el.textContent = value == null ? 'Проверка...' : value ? 'Доступен' : 'Недоступен';
     el.className = 'value' + (value == null ? '' : value ? ' ok' : ' bad');
+}
+
+function renderAccounts() {
+    const emails = [...new Set([state.account, ...(state.accounts ?? [])].filter(Boolean))];
+    const rows = emails.map(email => {
+        const row = document.createElement('div');
+        row.className = 'account-row' + (email === state.account ? ' current' : '');
+        const name = document.createElement('button');
+        name.textContent = email;
+        name.addEventListener('click', () => send({ cmd: 'switch', email }));
+        const remove = document.createElement('button');
+        remove.className = 'remove';
+        remove.title = 'Удалить из лаунчера';
+        remove.addEventListener('click', e => {
+            e.stopPropagation();
+            send({ cmd: 'remove', email });
+        });
+        row.append(name, remove);
+        return row;
+    });
+    const add = document.createElement('button');
+    add.className = 'account-add';
+    add.textContent = 'Добавить аккаунт';
+    add.addEventListener('click', () => send({ cmd: 'add' }));
+    $('account-menu').replaceChildren(...rows, add);
 }
 
 function renderNews() {

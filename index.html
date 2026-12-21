@@ -38,6 +38,7 @@
 
     <section class="block login" id="login">
         <p class="heading">Вход в аккаунт</p>
+        <button class="login-cancel" id="login-cancel" data-cmd="cancel"></button>
         <input id="email" type="email" spellcheck="false" placeholder="Почта" autocomplete="off">
         <input id="password" type="password" placeholder="Пароль" autocomplete="off">
         <label class="check"><input id="remember" type="checkbox" checked><span>Запомнить меня</span></label>
@@ -64,9 +65,7 @@
     <section class="block action">
         <div class="account" id="account">
             <button class="account-toggle" id="account-toggle"><span class="user-icon"></span><span id="account-name">Войдите в аккаунт</span><span class="arrow"></span></button>
-            <div class="account-menu" id="account-menu">
-                <button data-cmd="logout">Выйти из аккаунта</button>
-            </div>
+            <div class="account-menu" id="account-menu"></div>
         </div>
         <div class="progress" id="progress"></div>
         <button class="main-button play" id="play" disabled>Проверка</button>
