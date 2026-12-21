@@ -34,7 +34,7 @@ html, body {
 
 body {
     position: relative;
-    background: url(img/background.png) no-repeat;
+    background: url(img/background_2.png) no-repeat;
     user-select: none;
     font-family: 'Manrope', sans-serif;
     color: #fff;
@@ -148,7 +148,7 @@ button:disabled { cursor: default; }
     overflow-y: auto;
     white-space: pre-line;
     font-size: 12.5px;
-    line-height: 16px;
+    line-height: 20px;
     color: #d6d6d6;
     pointer-events: auto;
     padding-right: 4px;
