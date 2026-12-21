@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <title>Darkmoon Launcher</title>
     <style>html { background: #1e1e1e; }</style>
-    <link rel="preconnect" href="https://player.vimeo.com">
-    <link rel="preconnect" href="https://i.vimeocdn.com">
-    <link rel="preconnect" href="https://f.vimeocdn.com">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
@@ -50,7 +47,7 @@
     </section>
 
     <section class="block card promo">
-        <iframe data-src="https://player.vimeo.com/video/1225792825?h=1bba4e4676&background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" id="video" title="Trailer" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <video src="promo.mp4" autoplay muted loop playsinline preload="auto" onplaying="this.classList.add('playing')"></video>
         <div class="shade"></div>
         <div class="caption">
             <p class="title" id="info-title"></p>

@@ -148,19 +148,7 @@ function login() {
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-function startVideo() {
-    const video = $('video');
-    window.addEventListener('message', e => {
-        if (e.source !== video.contentWindow) return;
-        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-        if (data.event === 'ready') video.contentWindow.postMessage({ method: 'addEventListener', value: 'playing' }, '*');
-        if (data.event === 'playing') video.classList.add('playing');
-    });
-    video.src = video.dataset.src;
-}
-
 window.addEventListener('load', () => {
-    startVideo();
     Promise.race([newsReady, delay(2500)]).then(() => send({ cmd: 'loaded' }));
 });
 

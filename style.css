@@ -249,19 +249,18 @@ button:disabled { cursor: default; }
     background: #252525;
 }
 
-.promo > iframe {
+.promo > video {
     position: absolute;
-    top: -100px;
-    left: -100px;
-    width: calc(100% + 200px);
-    height: calc(100% + 200px);
-    border: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.5s;
 }
 
-.promo > iframe.playing { opacity: 1; }
+.promo > video.playing { opacity: 1; }
 
 .login {
     top: 107px;
