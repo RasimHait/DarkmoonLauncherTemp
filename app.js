@@ -233,7 +233,8 @@ function login() {
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 window.addEventListener('load', () => {
-    Promise.race([newsReady, delay(2500)]).then(() => send({ cmd: 'loaded' }));
+    const fontsReady = Promise.allSettled([...document.fonts].map(font => font.load()));
+    Promise.race([Promise.all([newsReady, fontsReady]), delay(2500)]).then(() => send({ cmd: 'loaded' }));
 });
 
 document.addEventListener('DOMContentLoaded', () => {
