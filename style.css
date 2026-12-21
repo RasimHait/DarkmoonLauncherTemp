@@ -567,6 +567,7 @@ button:disabled {
     flex: 1;
     min-width: 0;
     padding: 0 0 0 28px;
+    text-align: left;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
