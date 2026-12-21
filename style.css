@@ -474,7 +474,7 @@ button:disabled {
     left: 15px;
     right: 15px;
     top: 15px;
-    height: 35px;
+    height: 26px;
     z-index: 6;
     transition: z-index 0s 0.3s;
 }
@@ -493,7 +493,7 @@ button:disabled {
     border: none;
     border-radius: 4px 4px 0 0;
     background: #161616;
-    font: 14px 'Manrope', sans-serif;
+    font: 12px 'Manrope', sans-serif;
     letter-spacing: 1px;
     color: #bfbebe;
 }
@@ -507,9 +507,9 @@ button:disabled {
 }
 
 .user-icon {
-    width: 22px;
-    height: 22px;
-    background: url(img/user.png) center / 22px no-repeat;
+    width: 18px;
+    height: 18px;
+    background: url(img/user.png) center / 18px no-repeat;
 }
 
 .arrow {
@@ -649,10 +649,10 @@ button:disabled {
 
 .play {
     position: absolute;
-    top: 50px;
+    top: 41px;
     left: 15px;
     right: 15px;
-    height: 61px;
+    height: 70px;
     border-radius: 0 0 4px 4px;
     font-size: 28px;
     overflow: hidden;
@@ -738,12 +738,12 @@ button:disabled {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 35px;
-    margin-bottom: 7px;
+    height: 26px;
+    margin-bottom: 5px;
     padding: 0 10px;
     border-radius: 4px;
     background: var(--field);
-    font: 13px 'Manrope Light', sans-serif;
+    font: 12px 'Manrope Light', sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
@@ -783,7 +783,7 @@ button:disabled {
     background: none;
     padding: 0;
     color: var(--ok) !important;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 1px;
     text-transform: uppercase;
 }

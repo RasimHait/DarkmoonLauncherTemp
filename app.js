@@ -37,6 +37,7 @@ const demoState = {
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
     sessions: ['twink@rp-wow.ru'],
     servers: { auth: true, game: false, ping: 54 },
+    online: 42,
     info: { name: 'Darkmoon Roleplay', news: 'Тестовый текст промо-карточки для просмотра вёрстки.' },
     news: [
         { teaser: 'Первая тестовая новость', text: demoText },
@@ -115,6 +116,8 @@ function render(next) {
     const ms = state.servers?.ping;
     ping.textContent = state.servers ? (ms == null ? '—' : `${ms} MS`) : 'Проверка...';
     ping.className = 'value' + (ms == null ? (state.servers ? ' bad' : '') : ms < 100 ? ' ok' : ' bad');
+    $('online').textContent = state.online === undefined ? 'Проверка...' : state.online ?? '—';
+    $('online').className = 'value' + (state.online === undefined ? '' : state.online == null ? ' bad' : ' ok');
 
     $('info-title').textContent = state.info?.name ?? '';
     $('info-text').textContent = state.info?.news ?? '';
