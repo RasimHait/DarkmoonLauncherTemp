@@ -189,6 +189,11 @@ function renderNews() {
     }));
 }
 
+function toggleAccounts(open) {
+    $('account').classList.toggle('open', open);
+    $('fader').classList.toggle('show', open || !!document.querySelector('.dialog.show'));
+}
+
 function openDialog(id) {
     document.querySelectorAll('.dialog').forEach(d => d.classList.toggle('show', d.id === id));
     $('fader').classList.add('show');
@@ -245,9 +250,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     $('account-toggle').addEventListener('click', e => {
         e.stopPropagation();
-        if (state.phase === 'ready') $('account').classList.toggle('open');
+        if (state.phase === 'ready') toggleAccounts(!$('account').classList.contains('open'));
     });
-    document.addEventListener('click', () => $('account').classList.remove('open'));
+    document.addEventListener('click', () => toggleAccounts(false));
 
     document.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => selectRegion(c.dataset.region)));
     $('region-confirm').addEventListener('click', () => {

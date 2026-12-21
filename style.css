@@ -210,12 +210,12 @@ button:disabled {
     margin: 0;
     overflow-y: auto;
     white-space: pre-line;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 20px;
     color: #e9e8e8;
     pointer-events: auto;
     padding-right: 4px;
-    text-shadow: 0 0 4px #2020209a;
+    text-shadow: 0 0 5px #202020;
 }
 
 .announcement {
@@ -461,6 +461,12 @@ button:disabled {
     top: 15px;
     height: 35px;
     z-index: 6;
+    transition: z-index 0s 0.3s;
+}
+
+.account.open {
+    z-index: 11;
+    transition: none;
 }
 
 .account-toggle {
@@ -472,8 +478,9 @@ button:disabled {
     border: none;
     border-radius: 4px 4px 0 0;
     background: #161616;
-    font: 16px 'Manrope', sans-serif;
+    font: 14px 'Manrope', sans-serif;
     letter-spacing: 1px;
+    color: #bfbebe;
 }
 
 .account-toggle > #account-name {
@@ -505,11 +512,11 @@ button:disabled {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 100%;
+    bottom: 95%;
     max-height: 0;
     overflow: hidden;
     visibility: hidden;
-    border-radius: 4px 4px 0 0;
+    border-radius: 10px 10px 0 0;
     background: #161616;
     transition: max-height 0.3s ease-out;
 }
@@ -532,10 +539,6 @@ button:disabled {
 
 .account-row:hover {
     background: #353535;
-}
-
-.account-row.current {
-    box-shadow: inset 3px 0 0 var(--main);
 }
 
 .account-row > button, .account-add {
@@ -561,8 +564,8 @@ button:disabled {
 
 .account-row > .remove {
     width: 28px;
-    background: url(img/close_button.png) center / 10px no-repeat;
-    opacity: 0.4;
+    background: url(img/close_button.png) center / 13px no-repeat;
+    opacity: 1;
     transition: opacity 0.2s;
 }
 
