@@ -82,6 +82,7 @@
     <section class="block status">
         <div class="field"><p>Регион</p><button class="value link" id="region-change"></button></div>
         <div class="field"><p>Синхронизация TotalRP3</p><label class="switch"><input type="checkbox" id="sync-trp3"><span></span></label></div>
+        <div class="field"><p>Darkmoon Bridge <button class="beta" id="bridge-info">[BETA]</button></p><label class="switch"><input type="checkbox" id="bridge"><span></span></label></div>
     </section>
 
     <div class="fader" id="fader"></div>
@@ -94,6 +95,16 @@
             <button class="choice" data-region="russia">Россия</button>
         </div>
         <button class="main-button" id="region-confirm">Продолжить</button>
+    </section>
+
+    <section class="block dialog" id="bridge-dialog">
+        <p class="heading">Darkmoon Bridge</p>
+        <p class="text">Мост между игрой и лаунчером. Через него аддоны Darkmoon смогут получать данные из интернета прямо во время игры: новости, события, профили и многое другое.
+
+Мост работает, пока запущен лаунчер, в том числе свёрнутый в трей. В игре должен быть включён аддон Darkmoon Bridge. Проверить связь можно командой /dmbridge.
+
+Технология находится в бета-тестировании, возможны ошибки. Если заметите проблемы, просто отключите её здесь.</p>
+        <button class="main-button" id="bridge-ok">Понятно</button>
     </section>
 
     <section class="block dialog" id="message-dialog">

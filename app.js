@@ -32,6 +32,7 @@ const demoState = {
     speed: 5452595,
     region: 'europe',
     syncTrp3: true,
+    bridge: false,
     account: 'player@rp-wow.ru',
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
     servers: { auth: true, game: false, ping: 54 },
@@ -58,6 +59,7 @@ function demo(message) {
         },
         region: () => ({ region: message.value }),
         syncTrp3: () => ({ syncTrp3: message.value }),
+        bridge: () => ({ bridge: message.value }),
     };
     const change = actions[message.cmd]?.();
     if (change) render({ ...state, ...change });
@@ -100,6 +102,7 @@ function render(next) {
 
     $('region-change').textContent = regionNames[state.region] ?? 'Не выбран';
     $('sync-trp3').checked = !!state.syncTrp3;
+    $('bridge').checked = !!state.bridge;
 
     setServer('auth-status', state.servers?.auth);
     setServer('game-status', state.servers?.game);
@@ -266,6 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     $('sync-trp3').addEventListener('change', e => send({ cmd: 'syncTrp3', value: e.target.checked }));
+    $('bridge').addEventListener('change', e => send({ cmd: 'bridge', value: e.target.checked }));
+    $('bridge-info').addEventListener('click', () => openDialog('bridge-dialog'));
+    $('bridge-ok').addEventListener('click', closeDialogs);
 
     $('message-ok').addEventListener('click', () => {
         if (messageIsFatal) send({ cmd: 'close' });
