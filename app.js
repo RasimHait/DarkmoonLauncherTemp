@@ -125,7 +125,10 @@ function renderAccounts() {
     add.className = 'account-add';
     add.textContent = 'Добавить аккаунт';
     add.addEventListener('click', () => send({ cmd: 'add' }));
-    $('account-menu').replaceChildren(...rows, add);
+    const list = document.createElement('div');
+    list.className = 'account-list';
+    list.append(...rows);
+    $('account-menu').replaceChildren(list, add);
 }
 
 function renderNews() {

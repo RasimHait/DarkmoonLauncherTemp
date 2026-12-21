@@ -395,7 +395,9 @@ button:disabled { cursor: default; }
     transition: max-height 0.3s ease-out;
 }
 
-.account.open .account-menu { max-height: 240px; overflow-y: auto; visibility: visible; }
+.account.open .account-menu { max-height: 240px; visibility: visible; }
+
+.account-list { max-height: 200px; overflow-y: auto; }
 
 .account-row { display: flex; height: 40px; background: #1f1f1f; }
 .account-row:hover { background: #353535; }
