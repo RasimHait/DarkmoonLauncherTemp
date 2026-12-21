@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <title>Darkmoon Launcher</title>
     <style>html { background: #1e1e1e; }</style>
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+    <script>
+        const version = Date.now();
+        document.write(`<link rel="stylesheet" href="style.css?v=${version}"><script src="app.js?v=${version}" defer><\/script>`);
+    </script>
 </head>
 <body>
     <header class="header">
