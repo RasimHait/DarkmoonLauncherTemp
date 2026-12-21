@@ -184,12 +184,12 @@ function renderAccounts() {
     });
     const add = document.createElement('button');
     add.className = 'account-add';
-    add.textContent = 'Добавить аккаунт';
+    add.title = 'Добавить аккаунт';
     add.addEventListener('click', () => send({ cmd: 'add' }));
     const list = document.createElement('div');
     list.className = 'account-list';
     list.append(...rows);
-    $('account-menu').replaceChildren(list, add);
+    $('account-menu').replaceChildren(add, list);
 }
 
 function renderNews() {
