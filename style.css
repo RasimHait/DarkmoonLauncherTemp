@@ -62,13 +62,13 @@
 html, body {
     margin: 0;
     width: 1280px;
-    height: 720px;
+    height: 740px;
     overflow: hidden;
 }
 
 body {
     position: relative;
-    background: url(img/background_2.png) no-repeat;
+    background: url(img/background_2.png) center / cover no-repeat;
     user-select: none;
     font-family: 'Manrope', sans-serif;
     color: #fff;
@@ -466,7 +466,7 @@ button:disabled {
     left: 25px;
     bottom: 25px;
     width: 396px;
-    height: 154px;
+    height: 174px;
 }
 
 .account {
@@ -474,7 +474,7 @@ button:disabled {
     left: 15px;
     right: 15px;
     top: 15px;
-    height: 26px;
+    height: 30px;
     z-index: 6;
     transition: z-index 0s 0.3s;
 }
@@ -493,7 +493,7 @@ button:disabled {
     border: none;
     border-radius: 4px 4px 0 0;
     background: #161616;
-    font: 12px 'Manrope', sans-serif;
+    font: 13px 'Manrope', sans-serif;
     letter-spacing: 1px;
     color: #bfbebe;
 }
@@ -507,9 +507,9 @@ button:disabled {
 }
 
 .user-icon {
-    width: 18px;
-    height: 18px;
-    background: url(img/user.png) center / 18px no-repeat;
+    width: 20px;
+    height: 20px;
+    background: url(img/user.png) center / 20px no-repeat;
 }
 
 .arrow {
@@ -649,10 +649,10 @@ button:disabled {
 
 .play {
     position: absolute;
-    top: 41px;
+    top: 45px;
     left: 15px;
     right: 15px;
-    height: 70px;
+    height: 86px;
     border-radius: 0 0 4px 4px;
     font-size: 28px;
     overflow: hidden;
@@ -678,7 +678,7 @@ button:disabled {
     position: absolute;
     left: 15px;
     right: 15px;
-    top: 116px;
+    top: 136px;
     height: 3px;
     border-radius: 2px;
     overflow: hidden;
@@ -722,7 +722,7 @@ button:disabled {
 .servers, .status {
     bottom: 25px;
     width: 393px;
-    height: 154px;
+    height: 174px;
     padding: 15px 12px;
 }
 
@@ -738,12 +738,12 @@ button:disabled {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 26px;
-    margin-bottom: 5px;
+    height: 30px;
+    margin-bottom: 6px;
     padding: 0 10px;
     border-radius: 4px;
     background: var(--field);
-    font: 12px 'Manrope Light', sans-serif;
+    font: 13px 'Manrope Light', sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
@@ -783,7 +783,7 @@ button:disabled {
     background: none;
     padding: 0;
     color: var(--ok) !important;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
