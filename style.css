@@ -242,7 +242,10 @@ button:disabled { cursor: default; }
 
 .promo > .caption.bottom hr { margin: 0 -14px 12px; }
 
-.promo .content { max-height: 64px; }
+.promo .content {
+    max-height: 64px;
+    text-align: justify;
+}
 .promo {
     right: 25px;
     width: 810px;
