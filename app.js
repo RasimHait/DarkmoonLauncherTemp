@@ -19,7 +19,49 @@ const playLabels = {
 
 const regionNames = { europe: 'Европа', russia: 'Россия' };
 const $ = id => document.getElementById(id);
-const send = message => window.chrome?.webview?.postMessage(message);
+const send = message => window.chrome?.webview ? window.chrome.webview.postMessage(message) : demo(message);
+
+const demoText = 'Тестовый текст новости для просмотра вёрстки в браузере. Здесь может быть описание обновления, события или важного объявления для игроков. '.repeat(6);
+const demoState = {
+    phase: new URLSearchParams(location.search).get('phase') ?? 'ready',
+    build: '11.0.2.56513',
+    app: '1.0.0',
+    status: 'Загрузка аддонов',
+    progress: 45,
+    overall: 30,
+    speed: 5452595,
+    region: 'europe',
+    syncTrp3: true,
+    account: 'player@rp-wow.ru',
+    accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
+    servers: { auth: true, game: false, ping: 54 },
+    info: { name: 'Darkmoon Roleplay', news: 'Тестовый текст промо-карточки для просмотра вёрстки.' },
+    news: [
+        { teaser: 'Первая тестовая новость', text: demoText },
+        { teaser: 'Вторая тестовая новость', text: demoText.slice(0, 200) },
+        { teaser: 'Третья тестовая новость', text: demoText },
+    ],
+};
+
+function demo(message) {
+    const accounts = state.accounts ?? [];
+    const actions = {
+        ready: () => demoState,
+        add: () => ({ phase: 'login' }),
+        cancel: () => ({ phase: 'ready' }),
+        login: () => ({ phase: 'ready', account: message.email, accounts: [...new Set([...accounts, message.email])] }),
+        switch: () => ({ account: message.email }),
+        remove: () => {
+            const rest = accounts.filter(a => a !== message.email);
+            const account = message.email === state.account ? rest[0] : state.account;
+            return { accounts: rest, account, phase: account ? 'ready' : 'login' };
+        },
+        region: () => ({ region: message.value }),
+        syncTrp3: () => ({ syncTrp3: message.value }),
+    };
+    const change = actions[message.cmd]?.();
+    if (change) render({ ...state, ...change });
+}
 
 let state = {};
 let news = [];
