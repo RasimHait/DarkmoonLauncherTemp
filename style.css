@@ -441,6 +441,21 @@ button:disabled {
     background: var(--main-hover);
 }
 
+.main-button.secondary {
+    background: #3a3a3a;
+}
+
+.main-button.secondary:hover:not(:disabled) {
+    background: #4a4a4a;
+}
+
+.choices > .main-button {
+    flex: 1;
+    height: 42px;
+    border-radius: 4px;
+    font-size: 18px;
+}
+
 .main-button:disabled {
     text-shadow: 0 0 3px #000000;
     color: #fcfcfc;

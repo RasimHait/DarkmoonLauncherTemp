@@ -32,7 +32,7 @@ const demoState = {
     speed: 5452595,
     region: 'europe',
     syncTrp3: true,
-    bridge: false,
+    bridge: true,
     account: 'player@rp-wow.ru',
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
     servers: { auth: true, game: false, ping: 54 },
@@ -76,6 +76,10 @@ let selectedRegion = 'europe';
 let messageIsFatal = false;
 
 function render(next) {
+    if (next.confirmExit) {
+        openDialog('exit-dialog');
+        return;
+    }
     if (next.alert) {
         showMessage('Ошибка', next.alert, false);
         return;
@@ -272,6 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
     $('bridge').addEventListener('change', e => send({ cmd: 'bridge', value: e.target.checked }));
     $('bridge-info').addEventListener('click', () => openDialog('bridge-dialog'));
     $('bridge-ok').addEventListener('click', closeDialogs);
+    $('exit-cancel').addEventListener('click', closeDialogs);
+    $('exit-confirm').addEventListener('click', () => send({ cmd: 'exit' }));
 
     $('message-ok').addEventListener('click', () => {
         if (messageIsFatal) send({ cmd: 'close' });
