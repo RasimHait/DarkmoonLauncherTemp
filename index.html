@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Darkmoon Launcher</title>
+    <style>html { background: #1e1e1e; }</style>
+    <link rel="preconnect" href="https://player.vimeo.com">
+    <link rel="preconnect" href="https://i.vimeocdn.com">
+    <link rel="preconnect" href="https://f.vimeocdn.com">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"></div>
+        <nav class="menu">
+            <button data-link="home">Перейти на сайт</button>
+            <button data-link="start">Начать играть</button>
+            <button data-link="tg">Telegram</button>
+            <button data-link="yt">YouTube</button>
+            <button data-link="vk">VK</button>
+            <button data-link="ds">Discord</button>
+        </nav>
+        <button class="window-button minimize" data-cmd="minimize"></button>
+        <button class="window-button close" data-cmd="close"></button>
+    </header>
+
+    <section class="block card announcement">
+        <div class="image"></div>
+        <div class="shade"></div>
+        <div class="caption">
+            <p class="title" id="news-title"></p>
+            <hr>
+            <p class="content" id="news-text"></p>
+        </div>
+        <div class="dots" id="news-dots"></div>
+
+    </section>
+
+    <section class="block login" id="login">
+        <p class="heading">Вход в аккаунт</p>
+        <input id="email" type="email" spellcheck="false" placeholder="Почта" autocomplete="off">
+        <input id="password" type="password" placeholder="Пароль" autocomplete="off">
+        <label class="check"><input id="remember" type="checkbox" checked><span>Запомнить меня</span></label>
+        <div class="links">
+            <a href="https://rp-wow.ru/auth/register">Регистрация</a>
+            <a href="https://rp-wow.ru/auth/restore">Забыли пароль?</a>
+        </div>
+        <button class="main-button" id="login-button">Войти</button>
+    </section>
+
+    <section class="block card promo">
+        <iframe data-src="https://player.vimeo.com/video/1225792825?h=1bba4e4676&background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" id="video" title="Trailer" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="shade"></div>
+        <div class="caption">
+            <p class="title" id="info-title"></p>
+            <hr>
+        </div>
+        <div class="caption bottom">
+            <hr>
+            <p class="content" id="info-text"></p>
+        </div>
+    </section>
+
+    <section class="block action">
+        <div class="account" id="account">
+            <button class="account-toggle" id="account-toggle"><span class="user-icon"></span><span id="account-name">Войдите в аккаунт</span><span class="arrow"></span></button>
+            <div class="account-menu" id="account-menu">
+                <button data-cmd="logout">Выйти из аккаунта</button>
+            </div>
+        </div>
+        <div class="progress" id="progress"></div>
+        <button class="main-button play" id="play" disabled>Проверка</button>
+        <p class="sub left" id="build">BUILD N/A</p>
+        <p class="sub right" id="app">APP N/A</p>
+    </section>
+
+    <section class="block servers">
+        <div class="field"><p>Сервер авторизации</p><p class="value" id="auth-status">Проверка...</p></div>
+        <div class="field"><p>Игровой сервер</p><p class="value" id="game-status">Проверка...</p></div>
+        <div class="field"><p>Задержка</p><p class="value" id="ping">Проверка...</p></div>
+    </section>
+
+    <section class="block status">
+        <div class="field"><p>Регион</p><button class="value link" id="region-change"></button></div>
+        <div class="field"><p>Синхронизация TotalRP3</p><label class="switch"><input type="checkbox" id="sync-trp3"><span></span></label></div>
+    </section>
+
+    <div class="fader" id="fader"></div>
+
+    <section class="block dialog" id="region-dialog">
+        <p class="heading">Выберите регион</p>
+        <p class="text">От региона зависит, через какие сервера лаунчер будет скачивать файлы и подключаться к игре.</p>
+        <div class="choices">
+            <button class="choice" data-region="europe">Европа</button>
+            <button class="choice" data-region="russia">Россия</button>
+        </div>
+        <button class="main-button" id="region-confirm">Продолжить</button>
+    </section>
+
+    <section class="block dialog" id="message-dialog">
+        <p class="heading" id="message-title"></p>
+        <p class="text" id="message-text"></p>
+        <button class="main-button" id="message-ok">OK</button>
+    </section>
+</body>
+</html>

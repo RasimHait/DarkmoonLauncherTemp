@@ -1,0 +1,212 @@
+const links = {
+    home: 'https://rp-wow.ru',
+    start: 'https://rp-wow.ru/pages/start.html',
+    tg: 'https://t.me/WoWDMRP',
+    yt: 'https://www.youtube.com/channel/UCcEMHZXfMfJCBnxUltEktrg',
+    vk: 'https://vk.com/darkmoonrp',
+    ds: 'https://discord.com/invite/AD9ADPQk',
+};
+
+const playLabels = {
+    starting: 'Проверка',
+    region: 'Проверка',
+    login: 'Авторизуйтесь',
+    auth: 'Вход...',
+    checking: 'Проверка',
+    ready: 'Начать играть',
+    playing: 'Запуск...',
+};
+
+const regionNames = { europe: 'Европа', russia: 'Россия' };
+const $ = id => document.getElementById(id);
+const send = message => window.chrome?.webview?.postMessage(message);
+
+let state = {};
+let news = [];
+let newsKey = '';
+let newsLoaded;
+const newsReady = new Promise(resolve => newsLoaded = resolve);
+let regionSent = false;
+let newsIndex = 0;
+let selectedRegion = 'europe';
+let messageIsFatal = false;
+
+function render(next) {
+    if (next.alert) {
+        showMessage('Ошибка', next.alert, false);
+        return;
+    }
+    state = next;
+
+    const busy = state.phase === 'starting' || state.phase === 'checking';
+    const updating = busy && state.progress != null;
+    $('build').textContent = busy && state.status ? state.status : `BUILD ${state.build ?? 'N/A'}`;
+    $('app').textContent = busy && state.speed != null ? formatSpeed(state.speed) : `APP ${state.app ?? 'N/A'}`;
+
+    const play = $('play');
+    play.textContent = updating ? 'Обновление' : playLabels[state.phase] ?? 'Проверка';
+    play.disabled = state.phase !== 'ready';
+    setFill(play, busy ? state.overall ?? state.progress ?? 0 : 0);
+    setFill($('progress'), updating ? state.progress : 0);
+    $('progress').classList.toggle('show', updating);
+
+    $('account-name').textContent = state.account ?? 'Войдите в аккаунт';
+    $('login').classList.toggle('show', state.phase === 'login' || state.phase === 'auth');
+    $('login-button').disabled = state.phase !== 'login';
+
+    $('region-change').textContent = regionNames[state.region] ?? 'Не выбран';
+    $('sync-trp3').checked = !!state.syncTrp3;
+
+    setServer('auth-status', state.servers?.auth);
+    setServer('game-status', state.servers?.game);
+    const ping = $('ping');
+    const ms = state.servers?.ping;
+    ping.textContent = state.servers ? (ms == null ? '—' : `${ms} MS`) : 'Проверка...';
+    ping.className = 'value' + (ms == null ? (state.servers ? ' bad' : '') : ms < 100 ? ' ok' : ' bad');
+
+    $('info-title').textContent = state.info?.name ?? '';
+    $('info-text').textContent = state.info?.news ?? '';
+
+    if (state.news && JSON.stringify(state.news) !== newsKey) {
+        newsKey = JSON.stringify(state.news);
+        newsLoaded();
+        news = state.news;
+        newsIndex = Math.min(newsIndex, Math.max(news.length - 1, 0));
+        renderNews();
+    }
+
+    if (state.phase === 'region' && !regionSent && !$('region-dialog').classList.contains('show')) {
+        selectRegion(state.detectedRegion ?? 'europe');
+        openDialog('region-dialog');
+    }
+
+    if (state.fatal) showMessage('Ошибка', state.fatal, true);
+}
+
+function setFill(el, value) {
+    el.classList.toggle('instant', value < (el.fill ?? 0));
+    el.style.setProperty('--fill', `${value}%`);
+    el.offsetWidth;
+    el.classList.remove('instant');
+    el.fill = value;
+}
+
+function formatSpeed(bytes) {
+    return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB/s` : `${Math.round(bytes / 1024)} KB/s`;
+}
+
+function setServer(id, value) {
+    const el = $(id);
+    el.textContent = value == null ? 'Проверка...' : value ? 'Доступен' : 'Недоступен';
+    el.className = 'value' + (value == null ? '' : value ? ' ok' : ' bad');
+}
+
+function renderNews() {
+    const item = news[newsIndex];
+    $('news-title').textContent = item?.teaser ?? '';
+    $('news-text').textContent = item?.text ?? '';
+    $('news-text').scrollTop = 0;
+    $('news-dots').replaceChildren(...(news.length > 1 ? news : []).map((_, i) => {
+        const dot = document.createElement('button');
+        dot.classList.toggle('active', i === newsIndex);
+        dot.addEventListener('click', () => {
+            newsIndex = i;
+            renderNews();
+        });
+        return dot;
+    }));
+}
+
+function openDialog(id) {
+    document.querySelectorAll('.dialog').forEach(d => d.classList.toggle('show', d.id === id));
+    $('fader').classList.add('show');
+}
+
+function closeDialogs() {
+    document.querySelectorAll('.dialog').forEach(d => d.classList.remove('show'));
+    $('fader').classList.remove('show');
+}
+
+function showMessage(title, text, fatal) {
+    messageIsFatal = fatal;
+    $('message-title').textContent = title;
+    $('message-text').textContent = text;
+    $('message-ok').textContent = fatal ? 'Закрыть' : 'OK';
+    openDialog('message-dialog');
+}
+
+function selectRegion(region) {
+    selectedRegion = region;
+    document.querySelectorAll('.choice').forEach(c => c.classList.toggle('selected', c.dataset.region === region));
+}
+
+function login() {
+    if (state.phase !== 'login') return;
+    send({ cmd: 'login', email: $('email').value, password: $('password').value, remember: $('remember').checked });
+    $('password').value = '';
+}
+
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function startVideo() {
+    const video = $('video');
+    window.addEventListener('message', e => {
+        if (e.source !== video.contentWindow) return;
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (data.event === 'ready') video.contentWindow.postMessage({ method: 'addEventListener', value: 'playing' }, '*');
+        if (data.event === 'playing') video.classList.add('playing');
+    });
+    video.src = video.dataset.src;
+}
+
+window.addEventListener('load', () => {
+    startVideo();
+    Promise.race([newsReady, delay(2500)]).then(() => send({ cmd: 'loaded' }));
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    window.chrome?.webview?.addEventListener('message', e => render(e.data));
+
+    document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => send({ cmd: b.dataset.cmd })));
+    document.querySelectorAll('[data-link]').forEach(b => b.addEventListener('click', () => send({ cmd: 'open', url: links[b.dataset.link] })));
+    document.querySelectorAll('a[href]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        send({ cmd: 'open', url: a.href });
+    }));
+
+    $('play').addEventListener('click', () => {
+        if (state.phase === 'ready') send({ cmd: 'play' });
+    });
+    $('login-button').addEventListener('click', login);
+    $('password').addEventListener('keydown', e => e.key === 'Enter' && login());
+    $('email').addEventListener('keydown', e => e.key === 'Enter' && $('password').focus());
+
+
+    $('account-toggle').addEventListener('click', e => {
+        e.stopPropagation();
+        if (state.phase === 'ready') $('account').classList.toggle('open');
+    });
+    document.addEventListener('click', () => $('account').classList.remove('open'));
+
+    document.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => selectRegion(c.dataset.region)));
+    $('region-confirm').addEventListener('click', () => {
+        closeDialogs();
+        if (state.phase === 'region') regionSent = true;
+        send({ cmd: 'region', value: selectedRegion });
+    });
+    $('region-change').addEventListener('click', () => {
+        selectRegion(state.region ?? 'europe');
+        openDialog('region-dialog');
+    });
+
+    $('sync-trp3').addEventListener('change', e => send({ cmd: 'syncTrp3', value: e.target.checked }));
+
+    $('message-ok').addEventListener('click', () => {
+        if (messageIsFatal) send({ cmd: 'close' });
+        else closeDialogs();
+    });
+
+    document.addEventListener('keydown', e => e.key === 'Tab' && e.target.tagName !== 'INPUT' && e.preventDefault());
+    send({ cmd: 'ready' });
+});
