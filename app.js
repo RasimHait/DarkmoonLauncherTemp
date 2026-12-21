@@ -99,7 +99,7 @@ function render(next) {
     setFill($('progress'), updating ? state.progress : 0);
     $('progress').classList.toggle('show', updating);
 
-    $('account-name').textContent = state.account ?? 'Войдите в аккаунт';
+    $('account-name').textContent = state.account ? mask(state.account) : 'Войдите в аккаунт';
     $('login').classList.toggle('show', state.phase === 'login' || state.phase === 'auth');
     $('login-button').disabled = state.phase !== 'login';
     $('login-cancel').classList.toggle('show', state.phase === 'login' && !!state.account);
@@ -135,6 +135,13 @@ function render(next) {
     if (state.fatal) showMessage('Ошибка', state.fatal, true);
 }
 
+function mask(email) {
+    const at = email.lastIndexOf('@');
+    const name = at < 0 ? email : email.slice(0, at);
+    const shown = name.length > 4 ? name.slice(0, 2) + '****' + name.slice(-1) : name.slice(0, 1) + '****';
+    return shown + (at < 0 ? '' : email.slice(at));
+}
+
 function inGame(email = state.account) {
     return !!email && (state.sessions ?? []).includes(email);
 }
@@ -163,7 +170,7 @@ function renderAccounts() {
         const row = document.createElement('div');
         row.className = 'account-row' + (email === state.account ? ' current' : '');
         const name = document.createElement('button');
-        name.textContent = email;
+        name.textContent = mask(email);
         name.addEventListener('click', () => send({ cmd: 'switch', email }));
         const remove = document.createElement('button');
         remove.className = 'remove';
