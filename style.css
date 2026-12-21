@@ -577,6 +577,15 @@ button:disabled {
     color: var(--main-hover);
 }
 
+.account-row > .in-game {
+    align-self: center;
+    padding: 0 6px;
+    font: 12px 'Manrope', sans-serif;
+    letter-spacing: 1px;
+    color: #6fcf6f;
+    white-space: nowrap;
+}
+
 .account-row > .remove {
     width: 28px;
     background: url(img/close_button.png) center / 13px no-repeat;

@@ -35,6 +35,7 @@ const demoState = {
     bridge: true,
     account: 'player@rp-wow.ru',
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
+    sessions: ['twink@rp-wow.ru'],
     servers: { auth: true, game: false, ping: 54 },
     info: { name: 'Darkmoon Roleplay', news: 'Тестовый текст промо-карточки для просмотра вёрстки.' },
     news: [
@@ -92,8 +93,8 @@ function render(next) {
     $('app').textContent = busy && state.speed != null ? formatSpeed(state.speed) : `APP ${state.app ?? 'N/A'}`;
 
     const play = $('play');
-    play.textContent = updating ? 'Обновление' : playLabels[state.phase] ?? 'Проверка';
-    play.disabled = state.phase !== 'ready';
+    play.textContent = updating ? 'Обновление' : inGame() ? 'Игра запущена' : playLabels[state.phase] ?? 'Проверка';
+    play.disabled = state.phase !== 'ready' || inGame();
     setFill(play, busy ? state.overall ?? state.progress ?? 0 : 0);
     setFill($('progress'), updating ? state.progress : 0);
     $('progress').classList.toggle('show', updating);
@@ -134,6 +135,10 @@ function render(next) {
     if (state.fatal) showMessage('Ошибка', state.fatal, true);
 }
 
+function inGame(email = state.account) {
+    return !!email && (state.sessions ?? []).includes(email);
+}
+
 function setFill(el, value) {
     el.classList.toggle('instant', value < (el.fill ?? 0));
     el.style.setProperty('--fill', `${value}%`);
@@ -167,7 +172,14 @@ function renderAccounts() {
             e.stopPropagation();
             send({ cmd: 'remove', email });
         });
-        row.append(name, remove);
+        row.append(name);
+        if (inGame(email)) {
+            const tag = document.createElement('span');
+            tag.className = 'in-game';
+            tag.textContent = 'в игре';
+            row.append(tag);
+        }
+        row.append(remove);
         return row;
     });
     const add = document.createElement('button');
@@ -249,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
 
     $('play').addEventListener('click', () => {
-        if (state.phase === 'ready') send({ cmd: 'play' });
+        if (state.phase === 'ready' && !inGame()) send({ cmd: 'play' });
     });
     $('login-button').addEventListener('click', login);
     $('password').addEventListener('keydown', e => e.key === 'Enter' && login());
