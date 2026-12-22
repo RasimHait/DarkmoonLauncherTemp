@@ -32,7 +32,7 @@ const demoState = {
     speed: 5452595,
     region: 'europe',
     syncTrp3: true,
-    bridge: false,
+    fiber: false,
     account: 'player@rp-wow.ru',
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
     sessions: ['twink@rp-wow.ru'],
@@ -61,7 +61,7 @@ function demo(message) {
         },
         region: () => ({ region: message.value }),
         syncTrp3: () => ({ syncTrp3: message.value }),
-        bridge: () => ({ bridge: message.value }),
+        fiber: () => ({ fiber: message.value }),
     };
     const change = actions[message.cmd]?.();
     if (change) render({ ...state, ...change });
@@ -108,7 +108,7 @@ function render(next) {
 
     $('region-change').textContent = regionNames[state.region] ?? 'Не выбран';
     $('sync-trp3').checked = !!state.syncTrp3;
-    $('bridge').checked = !!state.bridge;
+    $('fiber').checked = !!state.fiber;
 
     setServer('auth-status', state.servers?.auth);
     setServer('game-status', state.servers?.game);
@@ -303,11 +303,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     $('sync-trp3').addEventListener('change', e => send({ cmd: 'syncTrp3', value: e.target.checked }));
-    $('bridge').addEventListener('change', e => send({ cmd: 'bridge', value: e.target.checked }));
-    const bridgeText = document.querySelector('#bridge-dialog > .text');
-    bridgeText.textContent = hyphenate(bridgeText.textContent);
-    $('bridge-info').addEventListener('click', () => openDialog('bridge-dialog'));
-    $('bridge-ok').addEventListener('click', closeDialogs);
+    $('fiber').addEventListener('change', e => send({ cmd: 'fiber', value: e.target.checked }));
+    const fiberText = document.querySelector('#fiber-dialog > .text');
+    fiberText.textContent = hyphenate(fiberText.textContent);
+    $('fiber-info').addEventListener('click', () => openDialog('fiber-dialog'));
+    $('fiber-ok').addEventListener('click', closeDialogs);
     $('exit-cancel').addEventListener('click', closeDialogs);
     $('exit-confirm').addEventListener('click', () => send({ cmd: 'exit' }));
 

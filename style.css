@@ -877,7 +877,7 @@ button:disabled {
     user-select: text;
 }
 
-#bridge-dialog > .text {
+#fiber-dialog > .text {
     text-align: justify;
 }
 

@@ -62,7 +62,7 @@ send({ cmd: 'switch', email: 'player@rp-wow.ru' });
 | `switch`, `remove` | `email` | Выбор и удаление аккаунта |
 | `play` | | «Начать играть» |
 | `region` | `value`: `europe` или `russia` | Подтверждение региона |
-| `syncTrp3`, `bridge` | `value` | Переключатели |
+| `syncTrp3`, `fiber` | `value` | Переключатели |
 | `open` | `url` | Ссылки, открываются в браузере |
 | `minimize`, `close` | | Кнопки окна. `close` прячет лаунчер в трей |
 | `exit` | | «Закрыть» в вопросе о выходе |
@@ -80,7 +80,7 @@ send({ cmd: 'switch', email: 'player@rp-wow.ru' });
 | `servers` | Сервер авторизации, игровой сервер, задержка: `{ auth, game, ping }` |
 | `online` | «Игроков в сети»: поля нет — «Проверка...», `null` — «—» |
 | `region`, `detectedRegion` | Регион и вариант, выбранный заранее при первом запуске |
-| `syncTrp3`, `bridge` | Переключатели |
+| `syncTrp3`, `fiber` | Переключатели |
 | `info` | Большая карточка: `{ name, news }` |
 | `news` | Карточка новостей: массив `{ teaser, text }` |
 | `fatal` | Окно с ошибкой, кнопка закрывает лаунчер |
