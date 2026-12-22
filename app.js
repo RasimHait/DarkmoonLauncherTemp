@@ -120,7 +120,7 @@ function render(next) {
     $('online').className = 'value' + (state.online === undefined ? '' : state.online == null ? ' bad' : ' ok');
 
     $('info-title').textContent = state.info?.name ?? '';
-    $('info-text').textContent = state.info?.news ?? '';
+    $('info-text').textContent = hyphenate(state.info?.news ?? '');
 
     if (state.news && JSON.stringify(state.news) !== newsKey) {
         newsKey = JSON.stringify(state.news);
@@ -202,10 +202,17 @@ function renderAccounts() {
     $('account-menu').replaceChildren(add, list);
 }
 
+const vowel = '[аеёиоуыэюя]';
+const consonant = '[бвгджзклмнпрстфхцчшщ]';
+const syllable = new RegExp(`(?<=[а-яё]{2})(?=[а-яё]{2})(?=[а-яё]*${vowel})(?:(?<=[йьъ])|(?<=${vowel})(?=${vowel})|(?<=${consonant}${vowel}|${vowel}${consonant})(?=${consonant}${vowel})|(?<=${vowel}${consonant}{1,2})(?=${consonant}{2}${vowel}))`, 'gi');
+
+function hyphenate(text) {
+    return text.replace(syllable, '\u00AD');
+}
 function renderNews() {
     const item = news[newsIndex];
     $('news-title').textContent = item?.teaser ?? '';
-    $('news-text').textContent = item?.text ?? '';
+    $('news-text').textContent = hyphenate(item?.text ?? '');
     $('news-text').scrollTop = 0;
     $('news-dots').replaceChildren(...(news.length > 1 ? news : []).map((_, i) => {
         const dot = document.createElement('button');
@@ -297,6 +304,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     $('sync-trp3').addEventListener('change', e => send({ cmd: 'syncTrp3', value: e.target.checked }));
     $('bridge').addEventListener('change', e => send({ cmd: 'bridge', value: e.target.checked }));
+    const bridgeText = document.querySelector('#bridge-dialog > .text');
+    bridgeText.textContent = hyphenate(bridgeText.textContent);
     $('bridge-info').addEventListener('click', () => openDialog('bridge-dialog'));
     $('bridge-ok').addEventListener('click', closeDialogs);
     $('exit-cancel').addEventListener('click', closeDialogs);

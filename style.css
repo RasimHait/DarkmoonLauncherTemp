@@ -877,6 +877,10 @@ button:disabled {
     user-select: text;
 }
 
+#bridge-dialog > .text {
+    text-align: justify;
+}
+
 .dialog > .main-button {
     height: 42px;
     border-radius: 4px;
