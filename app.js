@@ -32,7 +32,7 @@ const demoState = {
     speed: 5452595,
     region: 'europe',
     syncTrp3: true,
-    fiber: false,
+    fiber: true,
     account: 'player@rp-wow.ru',
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
     sessions: ['twink@rp-wow.ru'],
