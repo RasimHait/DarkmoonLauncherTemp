@@ -74,12 +74,14 @@ body {
     color: #fff;
 }
 
-.header {
+.backdrop {
+    position: absolute;
+    inset: 0;
     app-region: drag;
     -webkit-app-region: drag;
 }
 
-.header button {
+.header button, .block {
     app-region: no-drag;
     -webkit-app-region: no-drag;
 }
@@ -289,6 +291,32 @@ button:disabled {
 
 .dots > button.active {
     background: var(--main);
+}
+
+.news-arrow {
+    position: absolute;
+    bottom: 4px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: url(img/drop_arrow.png) center no-repeat;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.news-arrow:hover {
+    opacity: 1;
+}
+
+.news-arrow.prev {
+    left: 8px;
+    transform: rotate(-90deg);
+}
+
+.news-arrow.next {
+    right: 8px;
+    transform: rotate(90deg);
 }
 
 .promo > .shade {

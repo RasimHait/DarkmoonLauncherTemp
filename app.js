@@ -214,6 +214,7 @@ function renderNews() {
     $('news-title').textContent = item?.teaser ?? '';
     $('news-text').textContent = hyphenate(item?.text ?? '');
     $('news-text').scrollTop = 0;
+    document.querySelectorAll('.news-arrow').forEach(arrow => arrow.hidden = news.length < 2);
     $('news-dots').replaceChildren(...(news.length > 1 ? news : []).map((_, i) => {
         const dot = document.createElement('button');
         dot.classList.toggle('active', i === newsIndex);
@@ -291,6 +292,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('click', () => toggleAccounts(false));
 
+    document.querySelectorAll('.news-arrow').forEach(arrow => arrow.addEventListener('click', () => {
+        newsIndex = (newsIndex + Number(arrow.dataset.step) + news.length) % news.length;
+        renderNews();
+    }));
     document.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => selectRegion(c.dataset.region)));
     $('region-confirm').addEventListener('click', () => {
         closeDialogs();
