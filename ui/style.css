@@ -727,6 +727,21 @@ button:disabled {
     animation: stripes 2.4s linear infinite;
 }
 
+.play.streaming::before {
+    width: 100%;
+    background: linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 25%, transparent 25% 50%, rgba(255, 255, 255, 0.07) 50% 75%, transparent 75%) 0 0 / 48px 48px;
+    box-shadow: none;
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.3), #000 35% 65%, rgba(0, 0, 0, 0.3));
+    transition: none;
+    animation: stream 2.4s linear infinite;
+}
+
+@keyframes stream {
+    to {
+        background-position: 48px 0;
+    }
+}
+
 @keyframes stripes {
     to {
         background-position: 0 0, 48px 0, 0 0;
