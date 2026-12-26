@@ -94,7 +94,7 @@ function render(next) {
     $('app').textContent = busy && state.speed != null ? formatSpeed(state.speed) : `APP ${state.app ?? 'N/A'}`;
 
     const play = $('play');
-    play.textContent = updating ? 'Обновление' : inGame() ? 'Игра запущена' : playLabels[state.phase] ?? 'Проверка';
+    play.textContent = updating ? 'Обновление' : inGame() ? 'Игра запущена' : canUpdate() ? 'Обновить' : playLabels[state.phase] ?? 'Проверка';
     play.disabled = state.phase !== 'ready' || inGame();
     setFill(play, busy ? state.overall ?? state.progress ?? 0 : 0);
     setFill($('progress'), updating ? state.progress : 0);
@@ -136,6 +136,10 @@ function render(next) {
     }
 
     if (state.fatal) showMessage('Ошибка', state.fatal, true);
+}
+
+function canUpdate() {
+    return state.phase === 'ready' && !!state.update;
 }
 
 function mask(email) {
@@ -279,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
 
     $('play').addEventListener('click', () => {
-        if (state.phase === 'ready' && !inGame()) send({ cmd: 'play' });
+        if (state.phase === 'ready' && !inGame()) send({ cmd: canUpdate() ? 'update' : 'play' });
     });
     $('login-button').addEventListener('click', login);
     $('password').addEventListener('keydown', e => e.key === 'Enter' && login());
