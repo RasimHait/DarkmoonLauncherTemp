@@ -32,7 +32,6 @@ const demoState = {
     speed: 5452595,
     region: 'europe',
     syncTrp3: true,
-    fiber: true,
     account: 'player@rp-wow.ru',
     accounts: ['player@rp-wow.ru', 'twink@rp-wow.ru', 'very.long.account.name@rp-wow.ru'],
     sessions: ['twink@rp-wow.ru'],
@@ -61,7 +60,7 @@ function demo(message) {
         },
         region: () => ({ region: message.value }),
         syncTrp3: () => ({ syncTrp3: message.value }),
-        fiber: () => ({ fiber: message.value }),
+        // fiber: () => ({ fiber: message.value }),
     };
     const change = actions[message.cmd]?.();
     if (change) render({ ...state, ...change });
@@ -108,7 +107,6 @@ function render(next) {
 
     $('region-change').textContent = regionNames[state.region] ?? 'Не выбран';
     $('sync-trp3').checked = !!state.syncTrp3;
-    $('fiber').checked = !!state.fiber;
 
     setServer('auth-status', state.servers?.auth);
     setServer('game-status', state.servers?.game);
