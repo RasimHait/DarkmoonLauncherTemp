@@ -312,7 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     $('sync-trp3').addEventListener('change', e => send({ cmd: 'syncTrp3', value: e.target.checked }));
-    $('fiber').addEventListener('change', e => send({ cmd: 'fiber', value: e.target.checked }));
     const fiberText = document.querySelector('#fiber-dialog > .text');
     fiberText.textContent = hyphenate(fiberText.textContent);
     $('fiber-info').addEventListener('click', () => openDialog('fiber-dialog'));
