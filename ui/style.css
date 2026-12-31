@@ -923,19 +923,6 @@ button:disabled {
     margin: 0;
 }
 
-.beta {
-    border: none;
-    background: none;
-    padding: 0;
-    color: var(--main-hover);
-    font: inherit;
-    letter-spacing: inherit;
-}
-
-.beta:hover {
-    text-decoration: underline;
-}
-
 .field > .value {
     font-family: 'Manrope', sans-serif;
     color: #5f5f5f;
@@ -1045,10 +1032,6 @@ button:disabled {
     color: #c0c0c0;
     white-space: pre-line;
     user-select: text;
-}
-
-#fiber-dialog > .text {
-    text-align: justify;
 }
 
 .dialog > .main-button {
