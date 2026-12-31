@@ -919,6 +919,10 @@ button:disabled {
     text-transform: uppercase;
 }
 
+.status > .field:has(> #fiber-network) {
+    display: none;
+}
+
 .field > p {
     margin: 0;
 }
