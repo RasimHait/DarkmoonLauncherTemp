@@ -1,0 +1,20 @@
+{
+  "repositories": [
+    "https://files-cdn.rp-wow.com/Client/",
+    "https://pub-1e4660ba38c648b19bd935e0e64f12dc.r2.dev/Client/"
+  ],
+  "music": [
+    "https://files-cdn.rp-wow.com/Sound/",
+    "https://pub-1e4660ba38c648b19bd935e0e64f12dc.r2.dev/Sound/"
+  ],
+  "data": [
+    "http://cascfast.rp-wow.com:955/",
+    "http://caschost.rp-wow.com:955/"
+  ],
+  "portals": {
+    "main": "play.rp-wow.ru",
+    "reserve": "play2.rp-wow.ru"
+  },
+  "stallSeconds": 10,
+  "fiber": true
+}
